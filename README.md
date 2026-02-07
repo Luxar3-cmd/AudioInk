@@ -25,8 +25,8 @@ Local audio transcription application powered by OpenAI's Whisper model. Built w
 - Ubuntu 20.04+, Fedora 36+, or equivalent
 - ~150MB - 1.5GB disk space (depending on chosen Whisper model)
 - Build dependencies:
-  - **Ubuntu/Debian:** `build-essential`, `cmake`, `libwebkit2gtk-4.1-dev`, `libssl-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`
-  - **Fedora/RHEL:** `gcc-c++`, `cmake`, `webkit2gtk4.1-devel`, `openssl-devel`, `libappindicator-gtk3-devel`, `librsvg2-devel`
+  - **Ubuntu/Debian:** `build-essential`, `cmake`, `clang`, `libclang-dev`, `libwebkit2gtk-4.1-dev`, `libssl-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`
+  - **Fedora/RHEL:** `gcc-c++`, `cmake`, `clang`, `clang-devel`, `webkit2gtk4.1-devel`, `openssl-devel`, `libappindicator-gtk3-devel`, `librsvg2-devel`
 
 ### Windows
 - Windows 10/11
@@ -61,7 +61,7 @@ Local audio transcription application powered by OpenAI's Whisper model. Built w
 
    # Install system dependencies
    sudo apt update
-   sudo apt install -y build-essential cmake libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+   sudo apt install -y build-essential cmake clang libclang-dev libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
 
    # Install Node.js (v18+)
    curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
@@ -74,8 +74,8 @@ Local audio transcription application powered by OpenAI's Whisper model. Built w
    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
    # Install system dependencies
-   sudo dnf groupinstall -y "Development Tools"
-   sudo dnf install -y cmake webkit2gtk4.1-devel openssl-devel libappindicator-gtk3-devel librsvg2-devel
+   sudo dnf group install -y development-tools
+   sudo dnf install -y cmake clang clang-devel webkit2gtk4.1-devel openssl-devel libappindicator-gtk3-devel librsvg2-devel
 
    # Install Node.js (v18+)
    sudo dnf install -y nodejs

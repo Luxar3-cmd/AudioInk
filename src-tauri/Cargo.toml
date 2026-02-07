@@ -19,7 +19,10 @@ tauri-plugin-opener = "2"
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 
-# Whisper - transcripción local (metal = GPU acceleration on Apple Silicon)
+# Whisper - transcripción local
+whisper-rs = { version = "0.15" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
 whisper-rs = { version = "0.15", features = ["metal"] }
 
 # Audio processing
