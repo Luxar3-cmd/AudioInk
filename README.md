@@ -24,7 +24,9 @@ Local audio transcription application powered by OpenAI's Whisper model. Built w
 ### Linux
 - Ubuntu 20.04+, Fedora 36+, or equivalent
 - ~150MB - 1.5GB disk space (depending on chosen Whisper model)
-- Build dependencies: `build-essential`, `cmake`, `libwebkit2gtk-4.1-dev`, `libssl-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`
+- Build dependencies:
+  - **Ubuntu/Debian:** `build-essential`, `cmake`, `libwebkit2gtk-4.1-dev`, `libssl-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`
+  - **Fedora/RHEL:** `gcc-c++`, `cmake`, `webkit2gtk4.1-devel`, `openssl-devel`, `libappindicator-gtk3-devel`, `librsvg2-devel`
 
 ### Windows
 - Windows 10/11
@@ -34,8 +36,8 @@ Local audio transcription application powered by OpenAI's Whisper model. Built w
 
 | Tool | macOS | Linux | Windows |
 |------|-------|-------|---------|
-| **yt-dlp** (YouTube transcription) | `brew install yt-dlp` | `sudo apt install yt-dlp` | `winget install yt-dlp` |
-| **ffmpeg** (audio speedup) | `brew install ffmpeg` | `sudo apt install ffmpeg` | `winget install ffmpeg` |
+| **yt-dlp** (YouTube transcription) | `brew install yt-dlp` | `sudo apt install yt-dlp` / `sudo dnf install yt-dlp` | `winget install yt-dlp` |
+| **ffmpeg** (audio speedup) | `brew install ffmpeg` | `sudo apt install ffmpeg` / `sudo dnf install ffmpeg-free` | `winget install ffmpeg` |
 
 ## Installation
 
@@ -64,6 +66,19 @@ Local audio transcription application powered by OpenAI's Whisper model. Built w
    # Install Node.js (v18+)
    curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
    sudo apt install -y nodejs
+   ```
+
+   **Linux (Fedora/RHEL):**
+   ```bash
+   # Install Rust
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+   # Install system dependencies
+   sudo dnf groupinstall -y "Development Tools"
+   sudo dnf install -y cmake webkit2gtk4.1-devel openssl-devel libappindicator-gtk3-devel librsvg2-devel
+
+   # Install Node.js (v18+)
+   sudo dnf install -y nodejs
    ```
 
    **Windows:**
